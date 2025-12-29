@@ -9,11 +9,19 @@ while attempts>0:
     else:
         attempts=attempts-1
         result=["","","","",""]
+        letters=0
         for i in range(len(user_word)):
             if user_word[i]==word[i]:
                 result[i]="["+user_word[i]+"]"
+                letters=letters+1
             elif user_word[i] in word:
                 result[i]="("+user_word[i]+")"
             else:
                 result[i]=user_word[i]
         print("result: ",result)
+        if letters==5:
+            print("Congratulations, you won.")
+            break
+if attempts==0:
+    print("Unfortunately you lost.")
+    print("guessed word: ",word)
